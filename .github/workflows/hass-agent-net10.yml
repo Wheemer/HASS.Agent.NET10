@@ -83,6 +83,8 @@ jobs:
           "Signed installer: $($installer.Name)"
           "HASS_AGENT_SIGNED_INSTALLER=$($installer.FullName)" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
       - name: Run the tests
+        env:
+          HASS_AGENT_INPUT_TESTS: '1'
         run: dotnet test --project tests/HASS.Agent.NET10.Tests -c Release
 
   build:
